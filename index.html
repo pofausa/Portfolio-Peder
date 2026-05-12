@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Peder Fausa | Product Design Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio for Peder Fausa, Product Design and Technology student at NTNU Gjøvik."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="home-page">
+    <header class="site-header" aria-label="Hovednavigasjon">
+      <a class="mark" href="index.html" aria-label="Til forsiden">
+        <span>P</span><span>F</span>
+      </a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@pederfausa.com">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="home-hero-copy">
+          <p class="kicker">Portfolio / Oslo / Gjøvik</p>
+          <h1 id="hero-title">Peder Fausa</h1>
+          <p class="intro">
+            Product design and technology student at NTNU Gjøvik, working across
+            CAD, physical prototyping, rendering, product storytelling and
+            material-driven concepts.
+          </p>
+        </div>
+        <div class="hero-mosaic" aria-label="Utvalgte prosjektbilder">
+          <img src="assets/porsche-gt/porsche-gt-hero.jpg" alt="Porsche GT concept render">
+          <img src="assets/stressless-lamp/stressless-lamp-hero.jpg" alt="Stressless-inspired lamp">
+          <img src="assets/fausa-wheels/fausa-wheels-hero.jpg" alt="Fausa Performance Wheels render">
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Arbeidsfelt">
+        <span>Product design</span>
+        <span>CAD</span>
+        <span>Rendering</span>
+        <span>Prototyping</span>
+        <span>CGI film</span>
+        <span>Material reuse</span>
+      </section>
+
+      <section id="about" class="about home-about" aria-labelledby="about-title">
+        <div>
+          <p class="kicker">About</p>
+          <h2 id="about-title">Designing objects from idea to proof.</h2>
+        </div>
+        <p>
+          I study Product Design and Technology in Gjøvik. My work often starts
+          with form, function and a technical constraint, then moves through
+          sketches, digital modelling, rendering, testing and physical models.
+        </p>
+      </section>
+
+      <section id="work" class="case-index" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="kicker">Selected Cases</p>
+          <h2 id="work-title">Choose a project and read deeper.</h2>
+        </div>
+
+        <div class="case-grid">
+          <a class="case-card dark-card porsche-card" href="porsche-gt.html">
+            <img src="assets/porsche-gt/porsche-gt-hero.jpg" alt="Porsche GT concept render">
+            <span class="case-card-number">01</span>
+            <h3>Porsche GT Concept</h3>
+            <p>Automotive form study using sketching, VR, Rhino, Blender and physical prototyping.</p>
+          </a>
+
+          <a class="case-card warm-card" href="stressless-lamp.html">
+            <img src="assets/stressless-lamp/stressless-lamp-hero.jpg" alt="Stressless lamp concept">
+            <span class="case-card-number">02</span>
+            <h3>Stressless Lamp Concept</h3>
+            <p>A pendant lamp rooted in Ekornes heritage, bent veneer and production offcuts from the Stressless Classic chair.</p>
+          </a>
+
+          <a class="case-card blue-card" href="fausa-wheels.html">
+            <img src="assets/fausa-wheels/fausa-wheels-hero.jpg" alt="Fausa Performance Wheels">
+            <span class="case-card-number">03</span>
+            <h3>Fausa Performance Wheels</h3>
+            <p>A performance wheel brand concept with CAD, 3D print, CGI film and robot animation.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
