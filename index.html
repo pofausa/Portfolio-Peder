@@ -1,95 +1,58 @@
 <!doctype html>
-<html lang="no">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Peder Fausa | Product Design Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio for Peder Fausa, Product Design and Technology student at NTNU Gjøvik."
-    >
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body class="home-page">
-    <header class="site-header" aria-label="Hovednavigasjon">
-      <a class="mark" href="index.html" aria-label="Til forsiden">
-        <span>P</span><span>F</span>
-      </a>
-      <nav>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="mailto:hello@pederfausa.com">Contact</a>
-      </nav>
-    </header>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peder Fausa — Form in Motion</title>
+<meta name="description" content="An interactive journey through the work of Peder Fausa, product designer and project engineer in Oslo.">
+<link rel="canonical" href="https://pederfausa.com/">
+<meta property="og:url" content="https://pederfausa.com/">
+<meta property="og:title" content="Peder Fausa — Product Designer &amp; Project Engineer">
+<meta property="og:description" content="Three projects in 65 seconds. A lamp made from offcuts, a GT concept and a digital twin.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pederfausa.com/media/cover.jpg">
+<meta property="og:image:alt" content="Peder Fausa and a close-up of his curved veneer lamp">
+<link rel="icon" href="pf.svg">
+<link rel="stylesheet" href="motion.css">
+<noscript><meta http-equiv="refresh" content="0;url=gallery.html"></noscript>
+<body>
+<div id="loading"><img src="pf.svg" width="54" height="32" alt="Peder Fausa"><span role="status">Preparing the studio…</span><a href="gallery.html">View projects without 3D ↗</a></div>
 
-    <main id="top">
-      <section class="home-hero" aria-labelledby="hero-title">
-        <div class="home-hero-copy">
-          <p class="kicker">Portfolio / Oslo / Gjøvik</p>
-          <h1 id="hero-title">Peder Fausa</h1>
-          <p class="intro">
-            Product design and technology student at NTNU Gjøvik, working across
-            CAD, physical prototyping, rendering, product storytelling and
-            material-driven concepts.
-          </p>
-        </div>
-        <div class="hero-mosaic" aria-label="Utvalgte prosjektbilder">
-          <img src="assets/porsche-gt/porsche-gt-hero.jpg" alt="Porsche GT concept render">
-          <img src="assets/stressless-lamp/stressless-lamp-hero.jpg" alt="Stressless-inspired lamp">
-          <img src="assets/fausa-wheels/fausa-wheels-hero.jpg" alt="Fausa Performance Wheels render">
-        </div>
-      </section>
+<main id="stage">
+<section id="room">
+<canvas id="dust"></canvas>
+<div id="name"><h1><span>Peder</span> <em>Fausa</em></h1></div>
+<canvas id="wood" aria-label="Reconstructed chair reference and interactive Stressless Lamp. Drag to rotate."></canvas>
+<div id="halo"></div>
+<div id="role">Product Designer<br>& Project Engineer</div>
+<div id="oslo">Oslo, Norway<br><time></time></div>
+<div id="mark">Stressless Classic by Ekornes<small>Unofficial 3D reconstruction · Design reference</small></div>
+<div id="hint">Follow the curve</div>
+<article id="ribs"><small>Stressless Lamp<br>Student project · NTNU Gjøvik</small><h2>Made of<br><em>what’s left.</em></h2><p>Making the curved supports for the Stressless Classic leaves strips of bent veneer. I kept that curve.</p></article>
+<article id="built"><small>Stressless Lamp<br>Student project · NTNU Gjøvik</small><h2>21 ribs.<br><em>One light.</em></h2><p>I arranged 21 of those offcuts around a single bulb.</p></article>
+<div id="lampcredit">Stressless Lamp<small>Student project · NTNU Gjøvik</small></div>
+</section>
 
-      <section class="ticker" aria-label="Arbeidsfelt">
-        <span>Product design</span>
-        <span>CAD</span>
-        <span>Rendering</span>
-        <span>Prototyping</span>
-        <span>CGI film</span>
-        <span>Material reuse</span>
-      </section>
-
-      <section id="about" class="about home-about" aria-labelledby="about-title">
-        <div>
-          <p class="kicker">About</p>
-          <h2 id="about-title">Designing objects from idea to proof.</h2>
-        </div>
-        <p>
-          I study Product Design and Technology in Gjøvik. My work often starts
-          with form, function and a technical constraint, then moves through
-          sketches, digital modelling, rendering, testing and physical models.
-        </p>
-      </section>
-
-      <section id="work" class="case-index" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="kicker">Selected Cases</p>
-          <h2 id="work-title">Choose a project and read deeper.</h2>
-        </div>
-
-        <div class="case-grid">
-          <a class="case-card dark-card porsche-card" href="porsche-gt.html">
-            <img src="assets/porsche-gt/porsche-gt-hero.jpg" alt="Porsche GT concept render">
-            <span class="case-card-number">01</span>
-            <h3>Porsche GT Concept</h3>
-            <p>Automotive form study using sketching, VR, Rhino, Blender and physical prototyping.</p>
-          </a>
-
-          <a class="case-card warm-card" href="stressless-lamp.html">
-            <img src="assets/stressless-lamp/stressless-lamp-hero.jpg" alt="Stressless lamp concept">
-            <span class="case-card-number">02</span>
-            <h3>Stressless Lamp Concept</h3>
-            <p>A pendant lamp rooted in Ekornes heritage, bent veneer and production offcuts from the Stressless Classic chair.</p>
-          </a>
-
-          <a class="case-card blue-card" href="fausa-wheels.html">
-            <img src="assets/fausa-wheels/fausa-wheels-hero.jpg" alt="Fausa Performance Wheels">
-            <span class="case-card-number">03</span>
-            <h3>Fausa Performance Wheels</h3>
-            <p>A performance wheel brand concept with CAD, 3D print, CGI film and robot animation.</p>
-          </a>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+<section id="eye" class="scene"><img src="media/fair-1200.jpg" alt="The finished veneer pendant above a table on the Stressless stand at a trade fair in Finland"><article><small>Stressless Lamp<br>Student project · NTNU Gjøvik</small><h2>With <em>Ekornes.</em></h2><p>At a trade fair in Finland, my lamp hung above the table on the Ekornes stand, surrounded by Stressless furniture.</p></article></section>
+<section id="journey" class="scene" aria-label="Fausa Performance Wheels, Porsche GT Concept and digital twin">
+ <video id="feature" playsinline muted preload="none" poster="media/sketch-1440.jpg" aria-label="A wheel sketch reveals the finished wheel on a Porsche GT concept. The car drives away, revealing an open portfolio. Two pages turn in the wind. A photograph of a glove comes to life."></video>
+ <aside id="film-credit">
+  <div><small id="project-type"></small><h2 id="project-name"></h2><p id="project-line"></p></div>
+  <button id="resolution" aria-label="Change movie resolution" title="Switch film quality">4K</button>
+ </aside>
+ <p id="movie-error" hidden>Film unavailable. <a href="gallery.html#gt">View project photographs ↗</a></p>
+</section>
+<section id="end" class="scene"><article><small>Product designer &amp; project engineer · Oslo</small><h2>Peder<br><em>Fausa</em></h2><p>I design software and hardware. At Filetfabrikken in Nittedal, I work with operators to understand the production line and test ways to improve it.</p><a href="mailto:pederfausa@gmail.com">pederfausa@gmail.com ↗</a></article></section>
+</main>
+<header><button data-go="0" aria-label="Home"><svg width="52" height="30" viewBox="0 0 57 32" fill="currentColor"><path fill-rule="evenodd" d="M0 31 10 1H25Q36 1 32 12T17 22H11L8 31ZM14 15H19Q23 15 24 11T21 8H16Z M25 31 35 1H57L54 8H41L39 14H51L49 21H37L34 31Z"/></svg></button><button id="sound" aria-label="Toggle sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button id="play" aria-label="Play the journey">▶ &nbsp;Play</button><button data-go="12">Contact ↗</button><button id="menu" aria-expanded="false">Index <b>+</b></button></header>
+<nav inert><button data-go="0">Peder Fausa</button><button data-go="2.78">Stressless Lamp</button><button data-go="4.72">Finland exhibition</button><button data-go="5.61">Fausa Performance Wheels</button><button data-go="7.25">Porsche GT Concept</button><button data-go="9.34">Taking shape</button><button data-go="10.69">Digital twin</button><button data-go="12">About & contact</button><a href="gallery.html">Project gallery ↗</a></nav>
+<footer><button id="next">Scroll to begin ↓</button><input type="range" aria-label="Scrub through portfolio" min="0" max="12" step=".001" value="0"></footer>
+<noscript><a href="gallery.html">Open reading mode</a></noscript>
+<script>
+if(location.hash==='#about'||location.hash==='#work')location.replace('gallery.html'+location.hash)
+else if(!window.DecompressionStream||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGLRenderingContext||!document.createElement('canvas').getContext('webgl'))location.replace('gallery.html')
+else{
+ const script=document.createElement('script')
+ script.src='geometry.js'
+ script.onerror=()=>location.replace('gallery.html')
+ script.onload=()=>{const next=document.createElement('script');next.src='motion.js';next.onerror=script.onerror;document.body.appendChild(next)}
+ document.body.appendChild(script)
+}
+</script></body></html>
