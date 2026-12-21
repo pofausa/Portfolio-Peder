@@ -44,7 +44,7 @@ void main(){
  p.z+=f*(138.+42.*cos(3.*a+pose.w));
  p.y+=f*65.*sin(a*2.+pose.w);
  p.xz=rot(a)*p.xz;n.xz=rot(a)*n.xz;
- }else if(part.x> -1.5){p.y+=-43.+part.y*155.+(1.-build.z)*1300.;}
+ }else if(part.x> -1.5){p.z-=.5; p.y+=-49.7+part.y*155.+(1.-build.z)*1300.;}
  else if(part.x> -2.5){p.y-=part.y*120.+(1.-build.z)*1300.;}
  else {p.y-=57.-(1.-build.z)*1000.;}
  P=p;
@@ -504,19 +504,19 @@ function runMovie(){
  }
 }
 const creditList=[
- ['Student project · Fusion 360','Fausa Performance Wheels','A five-spoke wheel, from pencil sketch to brushed metal.'],
- ['Student project · NTNU Gjøvik','Porsche GT Concept','An independent design study of a front-engine grand tourer.'],
+ ['Student project · Fusion 360','Fausa Performance Wheels','I drew five spokes and built a 20-inch wheel in Fusion 360. The openings let air reach the brakes.'],
+ ['Student project · NTNU Gjøvik','Porsche GT Concept','I stretched the bonnet to make room for a front engine. Could I keep the silhouette recognisably Porsche?'],
  ['Porsche GT Concept','Taking shape.','From the Rhino surface model to a hand-finished scale model.'],
- ['Unreleased · Digital twin','Under wraps.','I built a digital twin with working finger joints from a physical sample.']
+ ['Client work · Digital twin','Goalkeeper glove.','A goalkeeper glove manufacturer asked me to turn a physical sample into a 3D model. I built working finger joints for the product launch.']
 ]
 function showMovie(){
  const sec=seconds()
- const gloveStart=small?36.95:41.2; const part=sec<10.1?0:sec<28.8?1:sec<gloveStart?2:3
+ const gloveStart=small?36.95:40.75; const part=sec<10.1?0:sec<28.8?1:sec<gloveStart?2:3
  if(lastCredit!==part){
   lastCredit=part
   ;['#project-type','#project-name','#project-line'].forEach((id,i)=>$(id).textContent=creditList[part][i])
  }
- const mask=ease(4.94,filmStart),end=ease(11,11.94)
+ const mask=ease(4.94,filmStart),end=ease(11.07,11.94)
  show('#journey',s>4.94&&s<11.94); document.body.classList.toggle('film-active',s>4.94&&s<11.94)
  $('#journey').style.clipPath='inset('+100*(1-mask)+'% 0 0)'
  move('#journey',0,-H*end)
@@ -600,9 +600,9 @@ function draw(){
  }
  runMovie()
  showMovie()
- const end=ease(11,11.94)
- show('#end',s>11)
- if(s>11){
+ const end=ease(11.07,11.94)
+ show('#end',s>11.07)
+ if(s>11.07){
  const size=small?W*1.52:Math.min(W*1.15,H*1.88)
  const x=small?W*.76:W*.987,y=(small?H*.997:H*.46)+H*(1-end)+size*.62*(1-end)
  const glow=(.44+.06*Math.sin(t*.69))*end
@@ -615,7 +615,7 @@ function draw(){
  }
  $('footer input').value=s
  $('footer input').style.setProperty('--p',s/12*100+'%')
- $('#next').textContent=s<.2?'Scroll to begin ↓':s>11.6?'Back to start ↑':'Continue ↓'
+ $('#open-notes').hidden=s>11.15;$('#next').textContent=s<.2?'Scroll to begin ↓':s>11.6?'Back to start ↑':'Continue ↓'
 }
 
 const nav=$('nav'),play=$('#play'),bar=$('footer input')
@@ -629,6 +629,17 @@ $('#menu').onclick=()=>menu(nav.inert)
 function stopPlay(){pauseMovie();auto=false;seek=null;play.textContent='▶  Play';play.setAttribute('aria-label','Play the journey')}
 function go(n){menu(false);stopPlay();seek=n}
 all('[data-go]').forEach(btn=>btn.onclick=()=>go(+btn.dataset.go))
+const notes=$('#notes'),noteCopy=$('#case-copy')
+function caseNumber(){return s<5.25?0:s<filmStart+10.1*pace?1:seconds()<36.95?2:3}
+$('#open-notes').onclick=()=>{
+ stopPlay();v=0;sync(s)
+ noteCopy.replaceChildren($('#case-'+caseNumber()).content.cloneNode(true))
+ noteCopy.querySelector('h2').id='case-title'
+ notes.showModal();notes.scrollTop=0;document.documentElement.classList.add('reading')
+}
+$('#close-notes').onclick=()=>notes.close()
+notes.onclose=()=>{document.documentElement.classList.remove('reading');sync(s);$('#open-notes').focus({preventScroll:true})}
+notes.onclick=e=>{if(e.clientX<notes.getBoundingClientRect().left)notes.close()}
 const stops=[.5,1.24,1.9,2.75,3.44,4.72,5.61,6.44,7.25,7.82,8.29,9.34,9.87,10.69,12]
 $('#next').onclick=()=>go(s>11.6?0:stops.find(n=>n>s+.14)??12)
 play.onclick=()=>{
@@ -637,9 +648,20 @@ play.onclick=()=>{
  if(s>11.9)seek=0
  auto=true;play.textContent='Ⅱ  Pause';play.setAttribute('aria-label','Pause the journey')
 }
-function sync(n){goal=n;scrollTo(0,n/12*(document.documentElement.scrollHeight-H))}
+// Allocate scroll distance to the readable part of each shot. Keep video time and the seek bar linear.
+const holds=[[1.86,1.98,1.5,8],[3.34,3.64,1.5,8.5],[4.67,4.94,1.65,8],[5.6,6.61,1.1,0],[6.7,8.25,1.15,0],[8.94,10.28,1.1,0],[10.36,11,1.7,0]]
+function travel(n){return n*20.5/12+holds.reduce((sum,[a,b,weight])=>sum+weight*clamp((n-a)/(b-a)),0)}
+const span=travel(12)
+document.body.style.height=(span+1)*100+(CSS.supports('height','1svh')?'svh':'vh')
+function fromScroll(fraction){
+ let lo=0,hi=12
+ for(let i=0;i<23;i++){const mid=(lo+hi)*.5;if(travel(mid)<fraction*span)lo=mid;else hi=mid}
+ return fraction===1?12:fraction===0?0:(lo+hi)*.5
+}
+function sync(n){goal=n;scrollTo(0,travel(n)/span*(document.documentElement.scrollHeight-H))}
 bar.oninput=()=>{stopPlay();sync(+bar.value)}
 addEventListener('keydown',e=>{
+ if(notes.open)return
  if(e.key==='Escape'){menu(false);stopPlay()}
  if(e.target===bar)return
  if(e.key==='ArrowRight')$('#next').click()
@@ -656,6 +678,7 @@ addEventListener('pointermove',e=>{
 wood.onlostpointercapture=()=>drag=null
 let last=performance.now()
 function loop(now){
+ if(notes.open){last=now;requestAnimationFrame(loop);return}
  const dt=Math.min(.06,(now-last)/1000),f=dt*60
  last=now;t+=dt
  const fromClock=auto&&seek===null&&s>=filmStart&&s<filmEnd&&!failed
@@ -670,9 +693,11 @@ function loop(now){
  if(Math.abs(delta)<.012){sync(seek);seek=null}
  else sync(goal+Math.sign(delta)*Math.min(Math.abs(delta)*.12*f,dt*4.6))
  }else if(auto){
- sync(Math.min(12,goal+dt*(s>4.57&&s<4.99?.074:s>.33&&s<.62?.114:s>2.5&&s<2.89?.106:s>8.17&&s<9.37?.139:s>9.8&&s<11.1?.26:.185)))
+ const hold=holds.find(([a,b,,time])=>time&&goal>=a&&goal<b)
+ const speed=hold?(hold[1]-hold[0])/hold[3]:goal>=11&&goal<11.07?.0175:(s>4.57&&s<4.99?.074:s>.33&&s<.62?.114:s>2.5&&s<2.89?.106:s>8.17&&s<9.37?.139:s>9.8&&s<11.1?.26:.185)
+ sync(Math.min(12,goal+dt*speed))
  if(goal>=12)stopPlay()
- }else goal=clamp(scrollY/(document.documentElement.scrollHeight-H))*12
+ }else goal=fromScroll(clamp(scrollY/(document.documentElement.scrollHeight-H)))
  if(!fromClock)for(let n=0;n<Math.ceil(f);n++){
  const h=f/Math.ceil(f)
  const error=goal-s

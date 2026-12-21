@@ -22,7 +22,7 @@
     [30, 'Porsche GT Concept', 'My independent student concept for a front-engine GT.'],
     [48, 'Taking shape', 'I took the profile sketch into Rhino to shape the body.'],
     [53, 'Paint booth', 'I printed the body in 3D, sanded it, then applied primer, paint and clear coat.'],
-    [57, 'Digital Twin', 'I went from a physical sample to a model with working finger joints.']
+    [57, 'Digital Twin', 'A goalkeeper glove manufacturer commissioned this 3D model of a physical sample. I rigged the fingers to flex.']
   ]
   let cueIndex = -1
   function mark(t) {

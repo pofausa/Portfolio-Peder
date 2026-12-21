@@ -132,3 +132,31 @@ body.film-active :is(header,footer) button{text-shadow:inherit}
 #film-credit>div{text-shadow:0 1px 3px black,0 0 8px #000d}
 @media(max-height:500px){header,footer{gap:2.8vw}}
 
+
+/* Reading layer */
+html.reading{overflow:hidden}
+#open-notes{position:absolute;left:50%;transform:translateX(-50%);min-height:42px;white-space:nowrap;letter-spacing:.04em}
+#open-notes[hidden]{display:none}
+#notes{margin:0 0 0 auto;position:fixed;inset:0;width:min(620px,100vw);max-width:100vw;height:100%;max-height:100%;border:0;border-left:1px solid #fff2;background:#100f0e;color:#fff6e4;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0;text-align:left}
+#notes::backdrop{background:#0009}
+.note-bar{position:sticky;top:0;z-index:1;background:#100f0ef7;display:flex;align-items:center;justify-content:space-between;padding:10px 7%;border-bottom:1px solid #fff2;font:16px Arial,sans-serif}
+#close-notes{min-height:44px;padding:0 6px}
+#case-copy{padding:38px 7% 80px}
+#case-copy small{font:12px/1.4 'Courier New',monospace;color:#ecb588;letter-spacing:.04em}
+#case-copy h2{font:normal clamp(46px,8vw,74px)/.94 'Times New Roman',serif;letter-spacing:-.065em;margin:20px 0 32px}
+#case-copy h3{font:normal 24px/1.15 Arial,sans-serif;letter-spacing:-.04em;margin:32px 0 11px}
+#case-copy p{font:normal clamp(17px,2vw,20px)/1.48 Arial,sans-serif;letter-spacing:-.018em;max-width:none;color:#e3dfd8;margin:0}
+#case-copy figure{margin:24px 0 0}
+#case-copy img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;background:#080808}
+#case-copy figcaption{font:14px/1.4 Arial,sans-serif;color:#bfb7ab;margin-top:10px}
+@media(min-aspect-ratio:4/5){
+ #project-line{display:block;font-size:clamp(14px,1.15vw,22px);line-height:1.34;max-width:46ch;margin-top:.5em}
+ #film-credit.last-project{bottom:23%;max-width:none}
+ #film-credit.last-project>div{max-width:40vw}
+ #film-credit.last-project h2{font-size:clamp(31px,4.35vw,76px)}
+}
+@media(max-width:660px){footer input{width:25vw}#open-notes{font-size:10px;left:51%}}
+@media(max-width:385px){footer button,#open-notes{font-size:9px}footer input{width:22vw}}
+@media(max-aspect-ratio:4/5){#ribs p,#built p{font-size:min(4.25vw,2.12svh);line-height:1.27;max-width:37ch}#film-credit.last-project{top:calc(39.5svh + 28vw)}#film-credit.last-project p{font-size:clamp(13px,3.55vw,17px);line-height:1.28}}
+@media(max-height:530px) and (orientation:landscape){#film-credit:not(.last-project) p{display:none}#film-credit.last-project p{font-size:clamp(11px,2.95vh,15px);max-width:35ch}#film-credit.last-project h2{font-size:6vh}#film-credit.last-project{bottom:20%}}
+
